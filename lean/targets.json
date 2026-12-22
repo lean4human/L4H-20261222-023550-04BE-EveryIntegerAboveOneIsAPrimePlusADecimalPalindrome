@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "acdd7791a134decb147154157c563ac43c4afe41458cb009392a60e72e7a91c8",
-      "source": {
-        "revision": "fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
-        "path": "README.md",
-        "sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535",
-        "authors": [
-          "Bernardo Recamán Santos"
-        ],
-        "locator": "MathOverflow question 250504, third revision, second paragraph, main question",
-        "prior_credit": "Bernardo Recamán Santos posed the question on MathOverflow in September 2016 and specified canonical decimal notation in July 2017."
-      },
       "reading": {
         "en": {
           "statement": "Is every integer $n>1$ expressible as $n=p+q$, where $p$ is prime and $q$ is a nonnegative decimal palindrome?",
@@ -35,7 +23,43 @@
           "title": "每个大于一的整数都能写成一个素数和一个十进制回文数之和吗？",
           "value": "当整数是合数时，回文数必须为正。原问要求每个合数都能减去一个正回文数后得到素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first input is two. The decomposition into two and zero is permitted. The decimal string cannot be padded with zeros.",
+        "correspondence": {
+          "conclusion": "For a composite integer the palindrome must be positive. The question asks whether these positive shifts always reach a prime.",
+          "correspondence": "A natural input with the strict lower bound covers exactly the requested integers. Reversing the digit list tests the same symmetry in either reading order. For zero the empty list equals its reverse. The two witnesses are required to sum to the input.",
+          "definitions": "A decimal palindrome has the same digits in both directions in its ordinary base-ten expansion, without added leading zeros. Zero and every positive single digit count. Primes are positive and greater than one.",
+          "hypotheses": "All integers greater than one, with a prime and a nonnegative decimal palindrome as summands.",
+          "reviewer": "site-review-xYfH2jY6ZNxNd4EEsUXcJT3tImqVZbvY7Ws6Yx7rIek",
+          "scope": "The first input is two. The decomposition into two and zero is permitted. The decimal string cannot be padded with zeros.",
+          "source_statement": "Is every integer $n>1$ expressible as $n=p+q$, where $p$ is prime and $q$ is a nonnegative decimal palindrome?"
+        },
+        "dependencies": "Natural prime numbers, decimal digit lists, list reversal and addition.",
+        "domains": "All integers greater than one, with a prime and a nonnegative decimal palindrome as summands.",
+        "evidence": {
+          "audit_sha256": "2d252d592e99f4336d2befdf23c4004a89bd8984546a28f80a30c67f045cd6ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c32603bdd7c8a831c02464b9182c4dd5e9f7494a6a8539c8139c82a55e33d6b"
+        },
+        "nonvacuity": "Two is in the domain and is the sum of the prime two and the palindrome zero.",
+        "preparer": "site-publication-fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
+        "reviewer": "site-review-xYfH2jY6ZNxNd4EEsUXcJT3tImqVZbvY7Ws6Yx7rIek",
+        "source_sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535",
+        "target_digest": "acdd7791a134decb147154157c563ac43c4afe41458cb009392a60e72e7a91c8"
+      },
+      "source": {
+        "authors": [
+          "Bernardo Recamán Santos"
+        ],
+        "locator": "MathOverflow question 250504, third revision, second paragraph, main question",
+        "path": "README.md",
+        "prior_credit": "Bernardo Recamán Santos posed the question on MathOverflow in September 2016 and specified canonical decimal notation in July 2017.",
+        "revision": "fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
+        "sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535"
+      },
+      "state": "ready",
+      "target_digest": "acdd7791a134decb147154157c563ac43c4afe41458cb009392a60e72e7a91c8"
     }
   }
 }
