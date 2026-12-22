@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every integer greater than 1",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a prime",
+      "id": "prime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "canonical base-10 expansion is a palindrome",
+      "id": "palindrome",
+      "lean_fragment": "(Nat.digits 10 q).reverse = Nat.digits 10 q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of a prime and a nonnegative palindrome",
+      "id": "sum",
+      "lean_fragment": "∃ p q : ℕ, p.Prime ∧ decimalPalindrome250504 q ∧ n = p + q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
+  "reading": {
+    "en": {
+      "contribution": "For a composite integer the palindrome must be positive. The question asks whether these positive shifts always reach a prime.",
+      "credit": "Bernardo Recamán Santos posed the question on MathOverflow in September 2016 and specified canonical decimal notation in July 2017.",
+      "motivation": "The post starts with two theorems about sums of three numbers. Can a prime and a decimal palindrome together represent every integer in the stated range?",
+      "statement": "Is every integer $n>1$ expressible as $n=p+q$, where $p$ is prime and $q$ is a nonnegative decimal palindrome?",
+      "title": "Is every integer above one a prime plus a decimal palindrome?"
+    },
+    "zh": {
+      "contribution": "当整数是合数时，回文数必须为正。原问要求每个合数都能减去一个正回文数后得到素数。",
+      "credit": "Bernardo Recamán Santos 于 2016 年 9 月在 MathOverflow 提问，2017 年 7 月明确采用十进制标准写法。",
+      "motivation": "原帖从两个三数求和定理出发，问只用一个素数和一个十进制回文数，能否表示范围内的每个整数。",
+      "statement": "每个大于一的整数 $n$ 能否写成 $n=p+q$，其中 $p$ 是素数，$q$ 是非负十进制回文数？",
+      "title": "每个大于一的整数都能写成一个素数和一个十进制回文数之和吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-023550-04BE-EveryIntegerAboveOneIsAPrimePlusADecimalPalindrome",
+  "review_scope": {
+    "boundary_cases": "The first input is two. The decomposition into two and zero is permitted. The decimal string cannot be padded with zeros.",
+    "correspondence": {
+      "conclusion": "For a composite integer the palindrome must be positive. The question asks whether these positive shifts always reach a prime.",
+      "correspondence": "A natural input with the strict lower bound covers exactly the requested integers. Reversing the digit list tests the same symmetry in either reading order. For zero the empty list equals its reverse. The two witnesses are required to sum to the input.",
+      "definitions": "A decimal palindrome has the same digits in both directions in its ordinary base-ten expansion, without added leading zeros. Zero and every positive single digit count. Primes are positive and greater than one.",
+      "hypotheses": "All integers greater than one, with a prime and a nonnegative decimal palindrome as summands.",
+      "reviewer": "site-review-xYfH2jY6ZNxNd4EEsUXcJT3tImqVZbvY7Ws6Yx7rIek",
+      "scope": "The first input is two. The decomposition into two and zero is permitted. The decimal string cannot be padded with zeros.",
+      "source_statement": "Is every integer $n>1$ expressible as $n=p+q$, where $p$ is prime and $q$ is a nonnegative decimal palindrome?"
+    },
+    "dependencies": "Natural prime numbers, decimal digit lists, list reversal and addition.",
+    "domains": "All integers greater than one, with a prime and a nonnegative decimal palindrome as summands.",
+    "nonvacuity": "Two is in the domain and is the sum of the prime two and the palindrome zero.",
+    "preparer": "site-publication-fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
+    "reviewer": "site-review-xYfH2jY6ZNxNd4EEsUXcJT3tImqVZbvY7Ws6Yx7rIek",
+    "source_sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535",
+    "target_digest": "acdd7791a134decb147154157c563ac43c4afe41458cb009392a60e72e7a91c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bernardo Recamán Santos"
+    ],
+    "locator": "MathOverflow question 250504, third revision, second paragraph, main question",
+    "path": "README.md",
+    "prior_credit": "Bernardo Recamán Santos posed the question on MathOverflow in September 2016 and specified canonical decimal notation in July 2017.",
+    "revision": "fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
+    "sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535"
+  },
+  "source_digest": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535",
+  "sources": {
+    "README.md": {
+      "sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Nat.Digits.Defs\n\ndef decimalPalindrome250504 (q : ℕ) : Prop :=\n  (Nat.digits 10 q).reverse = Nat.digits 10 q\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    ∃ p q : ℕ, p.Prime ∧ decimalPalindrome250504 q ∧ n = p + q\n",
+    "state": "preparing",
+    "target_digest": "acdd7791a134decb147154157c563ac43c4afe41458cb009392a60e72e7a91c8"
+  },
+  "target_id": "proposition"
+}
