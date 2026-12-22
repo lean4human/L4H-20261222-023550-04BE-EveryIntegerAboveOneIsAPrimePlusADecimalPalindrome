@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-023550-04BE-EveryIntegerAboveOneIsAPrimePlusADecimalPalindrome",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "acdd7791a134decb147154157c563ac43c4afe41458cb009392a60e72e7a91c8",
+      "source": {
+        "revision": "fc887daadbeff7baa5bc644579ed9b6cd57cfea2",
+        "path": "README.md",
+        "sha256": "ae177216a11099e21bcf2ded71a8c207ee5a27797faacc603a94a6e5d191b535",
+        "authors": [
+          "Bernardo Recamán Santos"
+        ],
+        "locator": "MathOverflow question 250504, third revision, second paragraph, main question",
+        "prior_credit": "Bernardo Recamán Santos posed the question on MathOverflow in September 2016 and specified canonical decimal notation in July 2017."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is every integer $n>1$ expressible as $n=p+q$, where $p$ is prime and $q$ is a nonnegative decimal palindrome?",
+          "title": "Is every integer above one a prime plus a decimal palindrome?",
+          "value": "For a composite integer the palindrome must be positive. The question asks whether these positive shifts always reach a prime."
+        },
+        "zh": {
+          "statement": "每个大于一的整数 $n$ 能否写成 $n=p+q$，其中 $p$ 是素数，$q$ 是非负十进制回文数？",
+          "title": "每个大于一的整数都能写成一个素数和一个十进制回文数之和吗？",
+          "value": "当整数是合数时，回文数必须为正。原问要求每个合数都能减去一个正回文数后得到素数。"
+        }
+      }
+    }
+  }
 }
